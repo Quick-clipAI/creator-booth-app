@@ -1,5 +1,7 @@
 # Creator Booth — Android app (v1.4.2)
 
+**Note (29 Nov 2026, evening):** no app change. Admin 2.0.9: guessed-date matches hidden from Gaps and Overview; Al-Faisaly coach change recorded (server side, web repo). App stays at 1.8.5.
+
 **Note (29 Nov 2026):** no app change. Admin 2.0.8: Gaps no longer counts matches whose date is only a schedule guess (server side, web repo). App stays at 1.8.5.
 
 **Note (28 Nov 2026, evening):** no app change. Admin 2.0.7: the Admin lock waits 3 minutes while a file is being chosen (server side, web repo). App stays at 1.8.5.
