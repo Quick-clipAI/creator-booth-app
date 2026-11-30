@@ -1,6 +1,6 @@
 # Creator Booth — Android app (v1.4.2)
 
-**Note (30 Nov 2026, midnight):** no app change. Admin 2.2.0: alerts go to the installed CB Admin app; absentees saved automatically; request-waste fixes (server side, web repo). App stays at 1.8.6.
+**Note (30 Nov 2026, midnight):** no app change. Admin 2.1.5: alerts go to the installed CB Admin app; absentees saved automatically; request-waste fixes (server side, web repo). App stays at 1.8.6.
 
 **Note (30 Nov 2026, late night):** no app change. Admin 2.1.3: match card venue fix (server side, web repo). App stays at 1.8.5.
 
