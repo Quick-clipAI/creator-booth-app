@@ -1,5 +1,7 @@
 # Creator Booth — Android app (v1.4.2)
 
+**Note (30 Nov 2026, late night):** no app change. Admin 2.1.2: Absentees check on the match card (server side, web repo). App stays at 1.8.5.
+
 **Note (30 Nov 2026, night):** no app change. Admin 2.1.1: test-notification button on Overview (server side, web repo). App stays at 1.8.5.
 
 **Note (30 Nov 2026):** no app change. Admin 2.1.0: Matches tab shows a match card and can fetch one match's details now (server side, web repo). App stays at 1.8.5.
