@@ -1637,7 +1637,7 @@ const composerEl = document.querySelector('.composer');
 
 // Single source of truth for the version shown in the header and in Settings.
 // Bump this on every deploy — see README.md's "Versioning" section.
-const APP_VERSION = '1.8.5';
+const APP_VERSION = '1.8.6';
 document.getElementById('hdr-version').textContent = 'v' + APP_VERSION;
 const settingsVersionEl = document.getElementById('settings-app-version');
 if (settingsVersionEl) settingsVersionEl.textContent = 'Creator Booth v' + APP_VERSION;
@@ -4834,8 +4834,13 @@ async function setupPush(){
       PN.addListener('registration', t => { pushToken = t && t.value; postDeviceToken('save'); });
       PN.addListener('registrationError', e => console.warn('push registration failed', e));
       PN.addListener('pushNotificationActionPerformed', a => {
-        const id = a && a.notification && a.notification.data && a.notification.data.chatId;
-        if (id) openChat(String(id));
+        const d = (a && a.notification && a.notification.data) || {};
+        if (d.open === 'admin'){            // admin alerts: open the Admin page; after unlocking it goes to the Log
+          const B = nativePlugin('Browser'), url = 'https://creator-booth.vercel.app/admin.html?go=' + encodeURIComponent(d.go || 'log');
+          if (B) B.open({ url }).catch(() => { window.location.href = url; }); else window.location.href = url;
+          return;
+        }
+        if (d.chatId) openChat(String(d.chatId));
       });
     }
     let perm = await PN.checkPermissions();

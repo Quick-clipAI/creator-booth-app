@@ -48,6 +48,10 @@ Only native changes (a new plugin, permission or icon) need the APK: raise `minA
 by itself. Install the APK from the v1.3.4 build ONCE (Releases -> Creator Booth (latest) -> creator-booth.apk, or `/download` on the
 website). It installs over the existing app and keeps your login and chats. From then on the notice works.
 
+## 1.8.6 — Admin alerts open the Admin page
+
+- **Tapping an admin alert (for example "API-Football is failing") now opens the Admin page** instead of the chat screen. After you unlock Admin it goes straight to the Log. Web update only (the push and browser plugins are already in APK 1.4.4+), so no new APK is needed.
+
 ## 1.8.5 — Page address spelled Creator Booth for Google
 
 - Page address metadata now uses `creator-booth.vercel.app` (the app itself still calls the old `creator-boot.vercel.app` for data, which keeps working).
