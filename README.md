@@ -60,6 +60,10 @@ Only native changes (a new plugin, permission or icon) need the APK: raise `minA
 by itself. Install the APK from the v1.3.4 build ONCE (Releases -> Creator Booth (latest) -> creator-booth.apk, or `/download` on the
 website). It installs over the existing app and keeps your login and chats. From then on the notice works.
 
+## 1.8.7 — Match screen: injured and suspended players under the line-ups
+
+- The match screen's Line-up tab now shows an "Injured and suspended players" card under the bench: one column per club, with a red cross (injured), red card (suspended) or amber ? (doubtful), the player and the reason. Read from the absentees the data bank already saves with each match; "Nobody was listed" is shown when the list was asked and came back empty, and nothing is shown when it was never asked. Return dates are not part of the data. Web files update over the air, no new APK needed.
+
 ## 1.8.6 — Admin alerts open the Admin page
 
 - **Tapping an admin alert (for example "API-Football is failing") now opens the Admin page** instead of the chat screen. After you unlock Admin it goes straight to the Log. Web update only (the push and browser plugins are already in APK 1.4.4+), so no new APK is needed.

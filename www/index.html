@@ -489,6 +489,10 @@ body.new-chat .composer-card{box-shadow:0 14px 40px -14px rgba(0,0,0,.55)}
 .mv-pitch{position:relative;display:flex;flex-direction:column;min-height:800px;background:linear-gradient(#202123,#1a1b1d);border:1px solid #38383b;border-width:0 1px;overflow:hidden}
 .mv-half{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:8px;padding:14px 4px}
 .mv-tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#2a2b2e;color:#f2f2f2;font-weight:600;font-size:14px;border:1px solid #38383b}.mv-tbar .tn{display:flex;align-items:center;gap:8px;min-width:0}.mv-tbar .fm{font-weight:500;font-size:12.5px;opacity:.8}.mv-tbar.top{border-radius:12px 12px 0 0}.mv-tbar.bottom{border-radius:0 0 12px 12px}
+.mv-ab .mv-abg{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.mv-abc{min-width:0}.mv-abt{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border-soft)}.mv-abt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-abr{display:flex;gap:9px;align-items:flex-start;margin-bottom:11px}.mv-abn{font-size:14px;line-height:1.25;overflow-wrap:anywhere}.mv-abs{font-size:12px;color:var(--text-dim);line-height:1.35}
+.mv-abi{flex:none;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-top:1px;font-style:normal;font-size:11px;font-weight:700;line-height:1}.mv-abi svg{width:10px;height:10px}
+.mv-abi.inj{background:var(--z-rel);color:#fff}.mv-abi.dbt{background:var(--z-uel);color:#1a1206}.mv-abi.sus{border-radius:3px;width:13px;height:17px;background:var(--z-rel);margin-left:2px;margin-right:3px}
 .mv-coaches{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:14px;font-size:13.5px}.mv-coaches b{color:var(--text-dim);font-size:12px;font-weight:600}.mv-coaches span:last-child{text-align:right}
 .mv-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.mv-sub2{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--border-soft);font-size:13px}.mv-sub2 .no{color:var(--text-dim);font-variant-numeric:tabular-nums}.mv-sub2 small{display:block;color:var(--text-dim);font-size:11px}
 .mv-crest{object-fit:contain;flex:none;display:inline-block}
@@ -1637,7 +1641,7 @@ const composerEl = document.querySelector('.composer');
 
 // Single source of truth for the version shown in the header and in Settings.
 // Bump this on every deploy — see README.md's "Versioning" section.
-const APP_VERSION = '1.8.6';
+const APP_VERSION = '1.8.7';
 document.getElementById('hdr-version').textContent = 'v' + APP_VERSION;
 const settingsVersionEl = document.getElementById('settings-app-version');
 if (settingsVersionEl) settingsVersionEl.textContent = 'Creator Booth v' + APP_VERSION;
@@ -4169,7 +4173,7 @@ function mvBenchCell(p, on){
   if (!p) return '<div></div>';
   return `<div class="mv-bc">${mvAv(p, { on })}<div class="mv-pn"><span class="no">${p.n != null ? p.n : ''}</span>${escapeHtml(mvSurname(p.name))}</div><div class="mv-ps">${escapeHtml(MV_POS[p.pos] || '')}</div></div>`;
 }
-function mvLineupHtml(v){
+function mvLineupCard(v){
   const d = v.detail; if (!d || !d.lineups || !Object.keys(d.lineups).length) return `<div class="mv-card">${mvNoDetail(v)}</div>`;
   const H = d.lineups.home, A = d.lineups.away;
   if (!H && !A) return `<div class="mv-card">${mvNoDetail(v)}</div>`;
@@ -4190,6 +4194,27 @@ function mvLineupHtml(v){
     + (n ? `<div class="mv-h" style="margin-top:16px;text-align:center">Bench</div><div class="mv-bnch">${cells}</div>` : '')
     + legend + `</div>`;
 }
+/* Injured and suspended players: saved with the match (detail.absent). An empty list means "asked, nobody listed"; no list means never asked. */
+const mvNormTeam = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+function mvAbsentKind(r){
+  const t = String(r.type || '') + ' ' + String(r.reason || '');
+  if (/red card|yellow card|suspen/i.test(t)) return 'sus';
+  if (/question|doubt/i.test(String(r.type || ''))) return 'dbt';
+  return 'inj';
+}
+function mvAbsentHtml(v){
+  const d = v.detail; if (!d || !Array.isArray(d.absent)) return '';
+  const hn = v.match.home, an = v.match.away;
+  if (!d.absent.length) return `<div class="mv-card mv-ab"><div class="mv-h">Injured and suspended players</div><div class="mv-note" style="margin-top:0">Nobody was listed as unavailable for this match.</div></div>`;
+  const same = (a, b) => { const x = mvNormTeam(a), y = mvNormTeam(b); return !!x && !!y && (x === y || x.includes(y) || y.includes(x)); };
+  const order = { sus: 0, inj: 1, dbt: 2 };
+  const mine = name => d.absent.filter(r => same(r.team, name)).map(r => ({ ...r, k: mvAbsentKind(r) })).sort((a, b) => order[a.k] - order[b.k]);
+  const label = r => r.k === 'sus' ? ['Suspended', /red/i.test(r.reason || '') ? 'Red card' : /yellow/i.test(r.reason || '') ? 'Yellow cards' : ''] : r.k === 'dbt' ? ['Doubtful', r.reason || ''] : ['Injured', r.reason || ''];
+  const icon = k => k === 'sus' ? '<i class="mv-abi sus" aria-hidden="true"></i>' : k === 'dbt' ? '<i class="mv-abi dbt" aria-hidden="true">?</i>' : '<i class="mv-abi inj" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M4 1h2v3h3v2H6v3H4V6H1V4h3z" fill="currentColor"/></svg></i>';
+  const col = name => { const l = mine(name); return `<div class="mv-abc"><div class="mv-abt">${clubMark(name, 18)}<span>${escapeHtml(name)}</span></div>` + (l.length ? l.map(r => { const [a, b] = label(r); return `<div class="mv-abr">${icon(r.k)}<div><div class="mv-abn">${escapeHtml(r.player || '')}</div><div class="mv-abs">${escapeHtml(a)}${b ? ' · ' + escapeHtml(b) : ''}</div></div></div>`; }).join('') : '<div class="mv-abs">None listed</div>') + '</div>'; };
+  return `<div class="mv-card mv-ab"><div class="mv-h">Injured and suspended players</div><div class="mv-abg">${col(hn)}${col(an)}</div><div class="mv-note">Who was listed as unavailable for this match. Return dates are not part of the data.</div></div>`;
+}
+function mvLineupHtml(v){ const c = mvLineupCard(v); return c + (c.includes('mv-lu') ? mvAbsentHtml(v) : ''); }
 
 /* ---- Table */
 let TV = 'short'; try { const x = localStorage.getItem('cb_table_view'); if (x === 'short' || x === 'full' || x === 'form') TV = x; } catch (e) {}
