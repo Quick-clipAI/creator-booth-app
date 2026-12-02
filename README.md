@@ -1,5 +1,7 @@
 # Creator Booth — Android app (v1.4.2)
 
+**Note (3 Dec 2026):** no app change. Admin 2.2.0: a morning check moves matches played on another day than the schedule (server side, web repo). App stays at 1.8.6.
+
 **Note (2 Dec 2026):** no app change. Admin 2.1.9: broken accents repaired, match card shows fresh absentees (server side, web repo). App stays at 1.8.6.
 
 **Note (1 Dec 2026, midday):** no app change. Admin 2.1.8: restored the Absentees action, try-anyway button (server side, web repo). App stays at 1.8.6.
