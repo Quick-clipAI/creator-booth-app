@@ -1,5 +1,7 @@
 # Creator Booth — Android app (v1.4.2)
 
+**Note (5 Dec 2026):** app 1.8.8 (chat waits 9 s for the data bank). Admin 2.2.1 and 2.2.2: the chat's "today's games" answer is built faster and lists every fixture (server side, web repo).
+
 **Note (3 Dec 2026):** no app change. Admin 2.2.0: a morning check moves matches played on another day than the schedule (server side, web repo). App stays at 1.8.6.
 
 **Note (2 Dec 2026):** no app change. Admin 2.1.9: broken accents repaired, match card shows fresh absentees (server side, web repo). App stays at 1.8.6.
