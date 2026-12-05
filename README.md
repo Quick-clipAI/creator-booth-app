@@ -60,6 +60,10 @@ Only native changes (a new plugin, permission or icon) need the APK: raise `minA
 by itself. Install the APK from the v1.3.4 build ONCE (Releases -> Creator Booth (latest) -> creator-booth.apk, or `/download` on the
 website). It installs over the existing app and keeps your login and chats. From then on the notice works.
 
+## 1.8.8 — Chat waits longer for the data bank
+
+- The chat now waits up to 9 s (was 6 s) for the data bank before answering without it. Web files update over the air, no new APK needed.
+
 ## 1.8.7 — Match screen: injured and suspended players under the line-ups
 
 - The match screen's Line-up tab now shows an "Injured and suspended players" card under the bench: one column per club, with a red cross (injured), red card (suspended) or amber ? (doubtful), the player and the reason. Read from the absentees the data bank already saves with each match; "Nobody was listed" is shown when the list was asked and came back empty, and nothing is shown when it was never asked. Return dates are not part of the data. Web files update over the air, no new APK needed.

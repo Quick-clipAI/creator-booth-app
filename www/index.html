@@ -1641,7 +1641,7 @@ const composerEl = document.querySelector('.composer');
 
 // Single source of truth for the version shown in the header and in Settings.
 // Bump this on every deploy — see README.md's "Versioning" section.
-const APP_VERSION = '1.8.7';
+const APP_VERSION = '1.8.8';
 document.getElementById('hdr-version').textContent = 'v' + APP_VERSION;
 const settingsVersionEl = document.getElementById('settings-app-version');
 if (settingsVersionEl) settingsVersionEl.textContent = 'Creator Booth v' + APP_VERSION;
@@ -3569,7 +3569,7 @@ async function gatherBankContext(queryText, hintLeague){
   try {
     const q = String(queryText || '').trim().slice(0, 500);
     if (q.length < 3) return null;
-    const r = await fetchWithTimeout(API_ORIGIN + '/api/bank?q=' + encodeURIComponent(q) + '&today=' + todayDateStr() + (hintLeague ? '&lg=' + encodeURIComponent(hintLeague) : ''), {}, 6000);
+    const r = await fetchWithTimeout(API_ORIGIN + '/api/bank?q=' + encodeURIComponent(q) + '&today=' + todayDateStr() + (hintLeague ? '&lg=' + encodeURIComponent(hintLeague) : ''), {}, 9000);
     if (!r.ok) return null;
     const d = await r.json();
     if (!d || (!d.text && !(d.cards && d.cards.length) && !d.competition)) return null;
